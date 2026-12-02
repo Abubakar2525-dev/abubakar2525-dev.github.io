@@ -26,9 +26,23 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/abubakar2525-dev/abubakar2525-dev.github.io.git"
+    "url": "https://github.com/AbuBakar125-co/modern-portfolio.git"
   },
-  "homepage": "https://abubakar2525-dev.github.io/",
+  "homepage": "https://github.com/AbuBakar125-co/modern-portfolio#readme",
+  "bugs": {
+    "url": "https://github.com/sanidhyy/modern-portfolio/issues",
+    "email": "sanidhya.verma12345@gmail.com"
+  },
+  "funding": [
+    {
+      "type": "patreon",
+      "url": "https://www.patreon.com/sanidhy"
+    },
+    {
+      "type": "Buy me a coffee",
+      "url": "https://www.buymeacoffee.com/sanidhy"
+    }
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
