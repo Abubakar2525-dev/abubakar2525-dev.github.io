@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abubakar.dev/sitemap.xml
+Sitemap: https://abubakar2525-dev.github.io/sitemap.xml

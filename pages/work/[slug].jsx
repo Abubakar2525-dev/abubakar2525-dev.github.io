@@ -37,12 +37,31 @@ const ProjectDetail = ({ project }) => {
                     content={getCanonicalUrl(`/work/${project.slug}`)}
                 />
                 <meta property="og:type" content="article" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content={project.seoTitle || project.title} />
+                <meta name="twitter:description" content={project.seoDescription || project.description} />
+                <meta name="twitter:image" content={`${siteUrl}${project.path}`} />
                 {project.tags && (
                     <meta name="keywords" content={project.tags.join(", ")} />
                 )}
                 <link
                     rel="canonical"
                     href={getCanonicalUrl(`/work/${project.slug}`)}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "CreativeWork",
+                            name: project.title,
+                            description: project.seoDescription || project.description,
+                            image: `${siteUrl}${project.path}`,
+                            url: getCanonicalUrl(`/work/${project.slug}`),
+                            creator: { "@type": "Person", name: "Abu Bakar Saddique" },
+                            keywords: project.tags?.join(", "),
+                        }),
+                    }}
                 />
             </Head>
 

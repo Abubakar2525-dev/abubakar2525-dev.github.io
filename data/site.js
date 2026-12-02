@@ -1,4 +1,31 @@
-export const siteUrl = "https://abubakar.dev";
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://abubakar2525-dev.github.io").replace(/\/$/, "");
+
+export const pageMetadata = {
+  "/": {
+    title: "Abu Bakar Saddique | WordPress Developer & Frontend Specialist",
+    description: "Abu Bakar Saddique is a WordPress Developer and Frontend Specialist from Pakistan building fast, SEO-friendly business websites.",
+  },
+  "/about": {
+    title: "About Abu Bakar Saddique | Full Stack Developer",
+    description: "Learn about Abu Bakar Saddique's full stack, WordPress, WooCommerce, React, and UI/UX development experience.",
+  },
+  "/services": {
+    title: "Web Development Services | AbuBakar.Dev",
+    description: "Explore WordPress, WooCommerce, frontend development, web design, SEO, and performance optimization services.",
+  },
+  "/work": {
+    title: "Portfolio Projects & Case Studies | AbuBakar.Dev",
+    description: "Explore web development, WordPress, React, and technology projects built by Abu Bakar Saddique.",
+  },
+  "/testimonials": {
+    title: "Client Testimonials | AbuBakar.Dev",
+    description: "Read feedback from clients who worked with Abu Bakar Saddique on web development and digital projects.",
+  },
+  "/contact": {
+    title: "Contact Abu Bakar Saddique | Start a Project",
+    description: "Contact Abu Bakar Saddique to discuss a WordPress, frontend, full stack, SEO, or web performance project.",
+  },
+};
 
 export const getCanonicalUrl = (path = "/") => {
   if (!path || path === "/") {

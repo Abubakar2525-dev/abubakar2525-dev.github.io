@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 
 import Layout from "../components/Layout";
 import Transition from "../components/Transition";
+import ErrorBoundary from "../components/ErrorBoundary";
 
 import "../styles/globals.css";
 
@@ -11,12 +12,14 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <Layout>
-      <AnimatePresence mode="wait">
-        <motion.div key={router.route} className="h-full">
-          <Transition />
-          <Component {...pageProps} />
-        </motion.div>
-      </AnimatePresence>
+      <ErrorBoundary>
+        <AnimatePresence mode="wait">
+          <motion.div key={router.route} className="h-full">
+            <Transition />
+            <Component {...pageProps} />
+          </motion.div>
+        </AnimatePresence>
+      </ErrorBoundary>
     </Layout>
   );
 }

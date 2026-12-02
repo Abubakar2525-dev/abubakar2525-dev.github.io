@@ -4,7 +4,7 @@ import Head from "next/head";
 import Header from "../components/Header";
 import Nav from "../components/Nav";
 import TopLeftImg from "../components/TopLeftImg";
-import { getCanonicalUrl, siteUrl, topLinkedPages, topLinkingSites } from "../data/site";
+import { getCanonicalUrl, pageMetadata, siteUrl, topLinkedPages, topLinkingSites } from "../data/site";
 
 import { useRouter } from "next/router";
 
@@ -19,6 +19,7 @@ const Layout = ({ children }) => {
   const router = useRouter();
   const isFixedPage = router.pathname === "/";
   const canonicalUrl = getCanonicalUrl(router.asPath);
+  const metadata = pageMetadata[router.pathname] || pageMetadata["/"];
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -56,10 +57,11 @@ const Layout = ({ children }) => {
 
       {/* metadata */}
       <Head>
-        <title>Abu Bakar Saddique | WordPress Developer &amp; Frontend Specialist</title>
+        <title key="title">{metadata.title}</title>
         <meta
+          key="description"
           name="description"
-          content="Abu Bakar Saddique is a WordPress Developer & Frontend Specialist from Pakistan with 4+ years experience. Custom WordPress themes, Elementor, WooCommerce, speed optimization, and React development."
+          content={metadata.description}
         />
         <meta
           name="keywords"
@@ -70,16 +72,20 @@ const Layout = ({ children }) => {
         <meta name="googlebot" content="index, follow, max-image-preview:large" />
         <meta name="theme-color" content="#f13024" />
         <meta property="og:site_name" content="AbuBakar.Dev" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:title" content="Abu Bakar Saddique | WordPress Developer & Frontend Specialist" />
+        <meta key="og:type" property="og:type" content="website" />
+        <meta key="og:url" property="og:url" content={canonicalUrl} />
+        <meta key="og:title" property="og:title" content={metadata.title} />
         <meta
+          key="og:description"
           property="og:description"
-          content="Portfolio of Abu Bakar Saddique, a WordPress Developer and Frontend Specialist building fast, SEO-friendly business websites."
+          content={metadata.description}
         />
-        <meta property="og:image" content={`${siteUrl}/avatar.png`} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href={canonicalUrl} />
+        <meta key="og:image" property="og:image" content={`${siteUrl}/avatar.png`} />
+        <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
+        <meta key="twitter:title" name="twitter:title" content={metadata.title} />
+        <meta key="twitter:description" name="twitter:description" content={metadata.description} />
+        <meta key="twitter:image" name="twitter:image" content={`${siteUrl}/avatar.png`} />
+        <link key="canonical" rel="canonical" href={canonicalUrl} />
         <link rel="icon" href="/favicon.svg?v=2" />
         <meta name="google-site-verification" content="Xu8tJkv72SE7cfVcSWyFbBL40LUsS8lFvGLf1Uf7awk" />
         <script
