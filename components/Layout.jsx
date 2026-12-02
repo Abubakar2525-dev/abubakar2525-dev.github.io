@@ -4,6 +4,7 @@ import Head from "next/head";
 import Header from "../components/Header";
 import Nav from "../components/Nav";
 import TopLeftImg from "../components/TopLeftImg";
+import WhatsAppButton from "../components/WhatsAppButton";
 import { getCanonicalUrl, pageMetadata, siteUrl, topLinkedPages, topLinkingSites } from "../data/site";
 
 import { useRouter } from "next/router";
@@ -108,6 +109,8 @@ const Layout = ({ children }) => {
 
       {/* main content */}
       {children}
+
+      <WhatsAppButton />
     </main>
   );
 };

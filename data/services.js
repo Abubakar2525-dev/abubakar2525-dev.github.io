@@ -1,92 +1,89 @@
 import {
+    RxCode,
     RxCrop,
-    RxPencil2,
-    RxDesktop,
-    RxReader,
-    RxRocket,
+    RxLightningBolt,
+    RxMagnifyingGlass,
+    RxMobile,
 } from "react-icons/rx";
 import {
-    SiWordpress,
     SiElementor,
-    SiWoocommerce,
-    SiHtml5,
     SiFigma,
+    SiWoocommerce,
+    SiWordpress,
 } from "react-icons/si";
 
 export const serviceData = [
     {
-        Icon: RxCrop,
-        title: "Branding",
-        description: "I create strong and consistent digital identities that make your brand look professional, modern, and memorable.",
-    },
-    {
-        Icon: RxPencil2,
-        title: "Design",
-        description: "I design clean, user-friendly interfaces that combine beautiful visuals with smooth user experience.",
-    },
-    {
-        Icon: RxDesktop,
-        title: "Development",
-        description: "I build fast, secure, and scalable websites using WordPress and modern frontend technologies.",
-    },
-    {
-        Icon: RxReader,
-        title: "Copywriting",
-        description: "I write clear, engaging content that connects with your audience and increases conversions.",
-    },
-    {
-        Icon: RxRocket,
-        title: "SEO Optimization",
-        description: "I optimize websites to improve search rankings, boost visibility, and drive organic traffic.",
-    },
-    {
         Icon: SiWordpress,
         title: "WordPress Development",
-        description: "Custom WordPress websites built with clean code, SEO optimization, and fast loading speed.",
-    },
-    {
-        Icon: SiElementor,
-        title: "Elementor Website Design",
-        description: "Professional Elementor websites with pixel-perfect layouts and modern UI/UX.",
+        description: "Custom WordPress websites built with clean code, fast load times and an admin panel your team can manage on its own.",
+        tags: ["Custom themes", "Plugin customization", "Bug fixing"],
     },
     {
         Icon: SiWoocommerce,
-        title: "WooCommerce",
-        description: "Complete eCommerce solutions including product setup, checkout optimization, and payment integration.",
+        title: "WooCommerce Stores",
+        description: "Complete online stores, from product setup to a smooth checkout, built to turn visitors into paying customers.",
+        tags: ["Product setup", "Checkout flow", "Payment gateways"],
     },
     {
-        Icon: RxRocket,
-        title: "WordPress Customization",
-        description: "Theme and plugin customization, bug fixing, and performance improvements.",
+        Icon: SiElementor,
+        title: "Elementor Websites",
+        description: "Pixel-perfect Elementor sites with modern layouts that look right on every screen and stay easy to edit.",
+        tags: ["Landing pages", "Responsive layouts", "Easy editing"],
     },
     {
-        Icon: SiHtml5,
-        title: "Frontend Development",
-        description: "Responsive frontend development using HTML, CSS, JavaScript, Bootstrap, and jQuery.",
+        Icon: RxCode,
+        title: "Frontend & API Integration",
+        description: "Responsive interfaces in HTML, CSS, JavaScript and React, connected to the APIs and databases behind them.",
+        tags: ["React", "JavaScript", "REST APIs"],
     },
     {
         Icon: SiFigma,
         title: "Figma to HTML",
-        description: "Convert Figma or PSD designs into SEO-friendly, responsive, and optimized HTML code.",
+        description: "Figma or PSD designs turned into responsive, SEO-friendly code that matches the design down to the pixel.",
+        tags: ["Figma / PSD", "Pixel-perfect", "Semantic markup"],
     },
     {
-        Icon: RxDesktop,
-        title: "Backend Integration",
-        description: "Connecting your front-facing UI with powerful backend APIs and databases for full functionality.",
-    },
-    {
-        Icon: RxRocket,
-        title: "Speed Optimization",
-        description: "Improving your website's loading speed to enhance user experience and search engine metrics.",
-    },
-    {
-        Icon: RxPencil2,
-        title: "Graphic Design",
-        description: "Creating stunning visual assets, logos, and marketing materials tailored to your brand.",
+        Icon: RxMobile,
+        title: "UI/UX & App Design",
+        description: "Clean, user-friendly interfaces for websites and mobile apps, designed around how real people use them.",
+        tags: ["Web UI", "Mobile apps", "Prototypes"],
     },
     {
         Icon: RxCrop,
-        title: "App Design",
-        description: "Designing sleek and interactive mobile application interfaces for iOS and Android.",
-    }
+        title: "Branding & Graphics",
+        description: "Consistent visual identities, logos and marketing assets that make your brand look professional and memorable.",
+        tags: ["Logos", "Brand identity", "Marketing assets"],
+    },
+    {
+        Icon: RxMagnifyingGlass,
+        title: "SEO & Content",
+        description: "On-page SEO and clear, persuasive copy that improve rankings, bring organic traffic and speak to your audience.",
+        tags: ["On-page SEO", "Copywriting", "Search Console"],
+    },
+    {
+        Icon: RxLightningBolt,
+        title: "Speed Optimization",
+        description: "Faster loading pages for a better user experience, higher Core Web Vitals scores and stronger search results.",
+        tags: ["Core Web Vitals", "Caching", "Image optimization"],
+    },
+];
+
+export const processSteps = [
+    {
+        title: "Discover",
+        description: "We talk through your goals, audience and scope, then agree on a clear plan and timeline.",
+    },
+    {
+        title: "Design",
+        description: "I shape the layout and visuals, and refine them with your feedback before any code is written.",
+    },
+    {
+        title: "Build",
+        description: "I develop a fast, responsive and SEO-ready site, sharing progress so there are no surprises.",
+    },
+    {
+        title: "Launch & Support",
+        description: "I test, launch and hand over the site, and stay available for updates and fixes afterwards.",
+    },
 ];
