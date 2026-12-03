@@ -7,6 +7,7 @@ import { workData } from "../../data/work";
 import { getCanonicalUrl, siteUrl } from "../../data/site";
 import { fadeIn } from "../../variants";
 import Circles from "../../components/Circles";
+import ReviewSection from "../../components/ReviewSection";
 
 const hasLiveLink = (project) => project.link && project.link !== "#";
 
@@ -92,7 +93,7 @@ const ProjectDetail = ({ project, prevProject, nextProject }) => {
                 />
             </Head>
 
-            <div className="min-h-screen bg-primary/30 pt-[120px] xl:pt-[140px] pb-32 xl:pb-24">
+            <div className="min-h-screen bg-primary/30 pt-[120px] xl:pt-[140px] pb-48 xl:pb-24">
                 <Circles />
 
                 <div className="container mx-auto xl:max-w-[1100px] relative z-20">
@@ -365,6 +366,11 @@ const ProjectDetail = ({ project, prevProject, nextProject }) => {
                             </Link>
                         )}
                     </nav>
+
+                    {/* review: keyed so a half-written review never carries over to the next project */}
+                    <div className="mt-16">
+                        <ReviewSection key={project.slug} project={project} />
+                    </div>
                 </div>
             </div>
         </>

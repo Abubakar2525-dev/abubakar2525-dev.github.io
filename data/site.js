@@ -1,5 +1,10 @@
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://abubakar2525-dev.github.io").replace(/\/$/, "");
 
+export const contactEmail = "abubakarrana2525@gmail.com";
+
+export const getWhatsAppUrl = (message) =>
+  `https://wa.me/923117577270?text=${encodeURIComponent(message)}`;
+
 export const pageMetadata = {
   "/": {
     title: "Abu Bakar Saddique | WordPress Developer & Frontend Specialist",
@@ -18,8 +23,8 @@ export const pageMetadata = {
     description: "Explore web development, WordPress, React, and technology projects built by Abu Bakar Saddique.",
   },
   "/testimonials": {
-    title: "Client Testimonials | AbuBakar.Dev",
-    description: "Read feedback from clients who worked with Abu Bakar Saddique on web development and digital projects.",
+    title: "Client Projects & Reviews | AbuBakar.Dev",
+    description: "See the businesses Abu Bakar Saddique has built websites, online stores and web apps for, or leave a review of your own.",
   },
   "/contact": {
     title: "Contact Abu Bakar Saddique | Start a Project",

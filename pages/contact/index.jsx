@@ -1,153 +1,109 @@
-import { motion } from "framer-motion";
-import { BsArrowRight } from "react-icons/bs";
+import { MotionConfig, motion } from "framer-motion";
+import { FaWhatsapp } from "react-icons/fa";
+import { HiOutlineEnvelope, HiOutlineMapPin } from "react-icons/hi2";
+import { RiLinkedinLine } from "react-icons/ri";
 
+import Circles from "../../components/Circles";
+import ContactForm from "../../components/ContactForm";
+import { socialData } from "../../components/Socials";
+import { contactEmail, getWhatsAppUrl } from "../../data/site";
 import { fadeIn } from "../../variants";
-import { useState } from "react";
-import { serviceData } from "../../data/services";
-import ServiceDropdown from "../../components/ServiceDropdown";
 
-const Contact = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [selectedService, setSelectedService] = useState("");
+const reveal = (delay) => ({
+  variants: fadeIn("up", delay),
+  initial: "hidden",
+  animate: "show",
+  exit: "hidden",
+});
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+const contactMethods = [
+  {
+    name: "Email",
+    value: contactEmail,
+    href: `mailto:${contactEmail}`,
+    Icon: HiOutlineEnvelope,
+  },
+  {
+    name: "WhatsApp",
+    value: "+92 311 7577270",
+    href: getWhatsAppUrl("Hi Abu Bakar, I'd like to discuss a project."),
+    Icon: FaWhatsapp,
+  },
+  {
+    name: "LinkedIn",
+    value: "Abu Bakar Saddique",
+    href: socialData.find(({ name }) => name === "LinkedIn").link,
+    Icon: RiLinkedinLine,
+  },
+  {
+    name: "Location",
+    value: "Islamabad, Pakistan",
+    Icon: HiOutlineMapPin,
+  },
+];
 
-    if (!selectedService) {
-      alert("Please select a service.");
-      return;
-    }
+const ContactMethod = ({ name, value, href, Icon }) => {
+  const content = (
+    <>
+      <span
+        aria-hidden
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-xl text-accent transition-colors group-hover:border-accent/60"
+      >
+        <Icon />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-sm text-white/55">{name}</span>
+        <span className="block break-words font-medium group-hover:underline">{value}</span>
+      </span>
+    </>
+  );
 
-    setIsLoading(true);
-
-    const myForm = event.target;
-    const formData = new FormData(myForm);
-
-    // Using FormSubmit.co for a more reliable direct email endpoint
-    fetch("https://formsubmit.co/ajax/abubakarrana2525@gmail.com", {
-      method: "POST",
-      body: formData,
-      headers: {
-        Accept: "application/json",
-      },
-    })
-      .then((res) => {
-        if (res.ok) {
-          alert("Thank you! Your message has been sent to abubakarrana2525@gmail.com. I will get back to you ASAP.");
-          myForm.reset();
-          setSelectedService("");
-        } else {
-          alert("Oops! There was a problem submitting your form. Please try again or email me directly.");
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-        alert("Something went wrong. Please check your connection and try again.");
-      })
-      .finally(() => setIsLoading(false));
-  };
+  if (!href) return <div className="flex items-center gap-4">{content}</div>;
 
   return (
-    <div className="min-h-screen flex items-center justify-center pt-[140px] pb-12 xl:pt-[140px]">
-      <div className="container mx-auto text-center xl:text-left flex items-center justify-center">
-        {/* text & form */}
-        <div className="flex flex-col w-full max-w-[700px]">
-          {/* text */}
-          <motion.h2
-            variants={fadeIn("up", 0.2)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="h2 text-center mb-12"
-          >
-            Let&apos;s <span className="text-accent">connect.</span>
-          </motion.h2>
-
-          {/* form */}
-          <motion.form
-            variants={fadeIn("up", 0.4)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="flex-1 flex flex-col gap-6 w-full mx-auto"
-            onSubmit={handleSubmit}
-            autoComplete="off"
-            autoCapitalize="off"
-            name="contact"
-          >
-            {/* input group */}
-            <div className="flex gap-x-6 w-full">
-              <input type="hidden" name="form-name" value="contact" />
-
-              <input
-                type="text"
-                name="name"
-                placeholder="Name"
-                className="input"
-                disabled={isLoading}
-                aria-disabled={isLoading}
-                required
-                aria-required
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="E-mail"
-                className="input"
-                disabled={isLoading}
-                aria-disabled={isLoading}
-                required
-                aria-required
-              />
-            </div>
-
-            {/* custom service dropdown */}
-            <ServiceDropdown
-              services={serviceData}
-              selectedService={selectedService}
-              onSelect={setSelectedService}
-              isLoading={isLoading}
-            />
-
-            <input
-              type="text"
-              name="subject"
-              placeholder="Subject"
-              className="input"
-              disabled={isLoading}
-              aria-disabled={isLoading}
-              required
-              aria-required
-            />
-            <textarea
-              name="message"
-              placeholder="Message..."
-              className="textarea"
-              disabled={isLoading}
-              aria-disabled={isLoading}
-              required
-              aria-required
-            />
-            <button
-              type="submit"
-              className="btn rounded-full border border-white/50 max-w-[170px] px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-accent group"
-              disabled={isLoading}
-              aria-disabled={isLoading}
-            >
-              <span className="group-hover:-translate-y-[120%] group-hover:opacity-0 transition-all duration-500">
-                Let&apos;s talk
-              </span>
-
-              <BsArrowRight
-                className="-translate-y-[120%] opacity-0 group-hover:flex group-hover:-translate-y-0 group-hover:opacity-100 transition-all duration-300 absolute text-[22px]"
-                aria-hidden
-              />
-            </button>
-          </motion.form>
-        </div>
-      </div>
-    </div>
+    <a
+      href={href}
+      {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+      className="group flex items-center gap-4"
+    >
+      {content}
+    </a>
   );
 };
+
+const Contact = () => (
+  <MotionConfig reducedMotion="user">
+    <div className="min-h-screen bg-primary/30 pt-[120px] xl:pt-[140px] pb-48 xl:pb-24">
+      <Circles />
+
+      <div className="container relative z-20 mx-auto grid gap-12 lg:grid-cols-[2fr_3fr] xl:max-w-[1100px] xl:gap-20">
+        <motion.div {...reveal(0.2)}>
+          <h1 className="mb-5 text-[34px] xl:text-[54px] font-semibold leading-[1.15]">
+            Let&apos;s <span className="text-accent">connect.</span>
+          </h1>
+          <p className="mb-10 max-w-[440px]">
+            Have a website, online store or web app in mind? Send me the details, or reach me directly.
+          </p>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            {contactMethods.map((method) => (
+              <li key={method.name}>
+                <ContactMethod {...method} />
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.section
+          {...reveal(0.3)}
+          aria-labelledby="contact-form-heading"
+          className="rounded-2xl border border-white/10 bg-primary/60 p-6 sm:p-10"
+        >
+          <h2 id="contact-form-heading" className="mb-8 text-2xl font-semibold">Tell me about your project</h2>
+          <ContactForm />
+        </motion.section>
+      </div>
+    </div>
+  </MotionConfig>
+);
 
 export default Contact;

@@ -34,16 +34,6 @@ const Home = () => {
       {/* text */}
       <div className="w-full h-full bg-gradient-to-r from-primary/80 via-primary/40 to-transparent flex items-center relative z-10">
         <div className="text-center flex flex-col justify-center pt-[90px] pb-[96px] xl:pb-0 xl:text-left h-full container mx-auto">
-          {/* availability */}
-          <motion.div {...reveal(0.1)} className="mb-5 xl:mb-6 flex justify-center xl:justify-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/80 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2" aria-hidden>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              Available for new projects
-            </span>
-          </motion.div>
 
           {/* title */}
           <motion.h1

@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function isValid(review) {
+      return review.keys().hasAll(['name', 'role', 'message', 'rating', 'photo', 'project'])
+        && review.keys().hasOnly(['name', 'role', 'message', 'rating', 'photo', 'project'])
+        && isText(review.name, 60)
+        && isText(review.role, 80)
+        && isText(review.message, 600)
+        && review.rating is int && review.rating >= 1 && review.rating <= 5
+        && review.photo is string && review.photo.size() <= 60000
+        && (review.photo == '' || review.photo.matches('data:image/jpeg;base64,.*'))
+        && review.project is string && review.project.size() <= 100;
+    }
+
+    // Anyone can read reviews and add a valid one. Only the owner can edit or
+    // delete them, from the Firebase console.
+    match /reviews/{review} {
+      allow read: if true;
+      allow create: if isValid(request.resource.data);
+    }
+  }
+}
